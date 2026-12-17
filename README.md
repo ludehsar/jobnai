@@ -9,14 +9,14 @@ A template to create a monorepo SST v3 project. [Learn more](https://sst.dev/doc
 2. Clone the new repo.
 
    ```bash
-   git clone <REPO_URL> MY_APP
-   cd MY_APP
+   git clone <REPO_URL> jobnai
+   cd jobnai
    ```
 
 3. Rename the files in the project to the name of your app.
 
    ```bash
-   npx replace-in-file '/monorepo-template/g' 'MY_APP' '**/*.*' --verbose
+   npx replace-in-file '/jobnai/g' 'jobnai' '**/*.*' --verbose
    ```
 
 4. Deploy!

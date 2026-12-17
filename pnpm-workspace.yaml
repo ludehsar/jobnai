@@ -1,0 +1,27 @@
+packages:
+  - packages/*
+  - apps/*
+
+# Resolve "@jobnai/*": "*" to the local packages instead of the npm registry
+linkWorkspacePackages: true
+
+# Dependency install scripts: pnpm fails the install until each is decided
+allowBuilds:
+  aws-sdk: false # only prints a maintenance-mode notice
+  esbuild: true # sets up its native binary (used by tsx and vitest)
+  sharp: false # ships prebuilt binaries, no build needed
+  unrs-resolver: false # ships prebuilt binaries, no build needed
+
+minimumReleaseAgeExclude:
+  - '@next/env@16.5.3'
+  - '@next/eslint-plugin-next@16.5.3'
+  - '@next/swc-darwin-arm64@16.5.3'
+  - '@next/swc-darwin-x64@16.5.3'
+  - '@next/swc-linux-arm64-gnu@16.5.3'
+  - '@next/swc-linux-arm64-musl@16.5.3'
+  - '@next/swc-linux-x64-gnu@16.5.3'
+  - '@next/swc-linux-x64-musl@16.5.3'
+  - '@next/swc-win32-arm64-msvc@16.5.3'
+  - '@next/swc-win32-x64-msvc@16.5.3'
+  - eslint-config-next@16.5.3
+  - next@16.5.3
