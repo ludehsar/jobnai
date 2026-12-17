@@ -6,6 +6,14 @@
 
 declare module "sst" {
   export interface Resource {
+    "EmailSender": {
+      "type": "sst.sst.Secret"
+      "value": string
+    }
+    "LoginCodes": {
+      "name": string
+      "type": "sst.aws.Dynamo"
+    }
     "MyApi": {
       "arn": string
       "name": string
@@ -20,6 +28,11 @@ declare module "sst" {
       "arn": string
       "name": string
       "type": "sst.aws.Bucket"
+    }
+    "MyEmail": {
+      "configSet": string
+      "sender": string
+      "type": "sst.aws.Email"
     }
     "MyWeb": {
       "type": "sst.aws.Nextjs"

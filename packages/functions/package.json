@@ -3,10 +3,14 @@
   "version": "0.0.0",
   "type": "module",
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1192.0",
+    "@aws-sdk/client-sesv2": "^3.1192.0",
+    "@aws-sdk/lib-dynamodb": "^3.1192.0",
     "@jobnai/core": "*",
     "@openauthjs/openauth": "^0.4.3",
     "hono": "^4.13.27",
-    "sst": "*"
+    "sst": "*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/aws-lambda": "^8",

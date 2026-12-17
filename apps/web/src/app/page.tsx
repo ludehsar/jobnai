@@ -1,7 +1,9 @@
 import { Suspense } from "react";
-import { AuthScreen } from "@/components/auth-screen";
-import { GoToLogin } from "@/components/go-to-login";
-import { getUser } from "@/lib/auth";
+import { AuthHeading, AuthScreen } from "@/components/auth-screen";
+import { SignIn } from "@/components/sign-in";
+import { SubmitButton } from "@/components/submit-button";
+import { Spinner } from "@/components/ui/spinner";
+import { getLogin, getUser } from "@/lib/auth";
 import { logout } from "./actions";
 
 export default function Home() {
@@ -9,7 +11,7 @@ export default function Home() {
     <Suspense
       fallback={
         <AuthScreen mood="hello">
-          <p role="status">Loading…</p>
+          <Spinner className="size-6 self-center text-muted-foreground" />
         </AuthScreen>
       }
     >
@@ -20,27 +22,26 @@ export default function Home() {
 
 async function Session() {
   const user = await getUser();
-
-  if (!user) {
-    return (
-      <AuthScreen mood="hello">
-        <GoToLogin />
-      </AuthScreen>
-    );
-  }
+  if (!user) return <SignIn sentTo={(await getLogin())?.email} />;
 
   return (
     <AuthScreen mood="yay">
-      <form action={logout} className="auth-stack">
-        <div className="auth-intro">
-          <h1>You’re signed in</h1>
-          <p>This browser will remember you for 30 days.</p>
-        </div>
-        <div className="auth-user">
-          <span aria-hidden="true">{user.id[0].toUpperCase()}</span>
-          <span>{user.id}</span>
-        </div>
-        <button className="auth-button auth-outline">Sign out</button>
+      <AuthHeading title="You’re signed in">
+        This browser will remember you for 30 days.
+      </AuthHeading>
+      <div className="flex items-center gap-3.5 border-y py-4.5 font-medium">
+        <span
+          aria-hidden
+          className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand text-lg font-semibold"
+        >
+          {user.id[0].toUpperCase()}
+        </span>
+        <span className="min-w-0 wrap-anywhere">{user.id}</span>
+      </div>
+      <form action={logout} className="flex flex-col">
+        <SubmitButton variant="outline" pendingText="Signing out…" className="border-input bg-white">
+          Sign out
+        </SubmitButton>
       </form>
     </AuthScreen>
   );

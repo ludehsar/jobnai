@@ -1,5 +1,5 @@
-// The jobnai look, shared by the web app and the auth server, which renders its
-// own pages. Everything here is fixed markup: never put user input into it.
+// The jobnai mascot and logo as SVG markup. Show them with `<Mascot>` and `<Logo>`.
+// Everything here is fixed markup: never put user input into it.
 
 const FUR = "#ffb765";
 const SKIN = "#fff0da";
@@ -51,7 +51,7 @@ const armDown = arm("M182 320Q140 338 146 376", 146, 382);
 const armUp = arm("M184 322Q108 326 78 268", 74, 258);
 const armHolding = arm("M184 320Q142 344 174 366", 180, 366);
 
-/** The mascot as SVG markup. It fills its parent and needs `brandCss` to move. */
+/** The mascot as SVG markup. It fills its parent, and `app/mascot.css` moves it. */
 export function mascot(mood: Mood) {
   const { look } = moods[mood];
   const parts: Part[] = moods[mood].parts;
@@ -90,83 +90,5 @@ ${when("find", `<circle cx="278" cy="184" r="48" fill="#fff" stroke="${CORAL}" s
 </g></svg>`;
 }
 
-/** The mascot's face, used as the logo. `apps/web/src/app/icon.svg` is a copy. */
+/** The mascot's face, used as the logo. `app/icon.svg` is a copy. */
 export const logo = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="26" height="22" viewBox="0 0 48 41"><g fill="${FUR}"><circle cx="6.5" cy="21" r="6.5"/><circle cx="41.5" cy="21" r="6.5"/><path d="M24 2c13 0 18 8 18 19s-7 19-18 19s-18-8-18-19s5-19 18-19Z"/></g><path d="M24 13c4-5 14-3 14 6c0 3-1 4-1 7c0 6-6 11-13 11s-13-5-13-11c0-3-1-4-1-7c0-9 10-11 14-6Z" fill="${SKIN}"/><g fill="${NAVY}"><circle cx="17.5" cy="20" r="3.6"/><circle cx="30.5" cy="20" r="3.6"/><path d="M18 27h12q-.5 6-6 6t-6-6Z"/></g></svg>`;
-
-/** Contents of the navy `<section class="auth-panel">` beside every auth form. */
-export const authPanel = (mood: Mood) => `<div class="auth-logo">${logo}<span>jobnai</span></div>
-<div class="auth-mascot"><div>${mascot(mood)}</div></div>
-<div><p class="auth-headline">Put your job search on autopilot.</p>
-<p class="auth-pitch">See the full details of every job. jobnai tailors your CV to each description, then applies for you.</p></div>`;
-
-/** Styles for `mascot` and for the auth screens on both sides. */
-export const brandCss = `
-@keyframes m-breathe{50%{transform:translateY(-3px) scaleY(1.012)}}
-@keyframes m-blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.06)}}
-@keyframes m-wave{0%,60%,100%{transform:rotate(0)}12%,36%{transform:rotate(13deg)}24%,48%{transform:rotate(-9deg)}}
-@keyframes m-sway{50%{transform:rotate(7deg)}}
-@keyframes m-fly{0%{transform:translate(-64px,74px) scale(.4);opacity:0}26%,78%{transform:none;opacity:1}100%{transform:translate(64px,-34px);opacity:0}}
-@keyframes m-hop{30%{transform:translateY(-22px) scaleY(1.04)}62%{transform:scaleY(.94)}}
-@keyframes m-shake{15%,55%{transform:translateX(-12px) rotate(-2.5deg)}35%,75%{transform:translateX(12px) rotate(2.5deg)}}
-@keyframes m-jump{35%{transform:translateY(-28px) scaleY(1.05)}70%{transform:scaleY(.92)}}
-@keyframes m-pop{from{transform:translate(0,130px) scale(0)}}
-.m-body{transform-origin:240px 412px;animation:m-breathe 3.6s ease-in-out infinite}
-.m-body.m-oops{animation:m-shake .6s ease-in-out}
-.m-body.m-yay{animation:m-jump .7s ease-in-out 3}
-.m-body.m-hop{animation:m-hop .38s ease-out}
-.m-eyes{transform-origin:240px 184px;animation:m-blink 4.6s infinite}
-.m-pupils{transition:transform .16s ease-out}
-.m-wave{transform-origin:304px 318px;animation:m-wave 3s ease-in-out infinite}
-.m-tail{transform-origin:196px 384px;animation:m-sway 3.2s ease-in-out infinite}
-.m-fly{animation:m-fly 3.6s ease-in-out infinite}
-.m-bit{animation:m-pop .7s cubic-bezier(.2,.8,.3,1) backwards}
-@media (prefers-reduced-motion:reduce){[class^="m-"]{animation:none!important;transition:none!important}}
-
-.auth{min-height:100dvh;display:flex;flex-direction:column;background:#fcfcfd;color:${NAVY};font-family:var(--font-geist-sans,Geist),"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-.auth *{box-sizing:border-box}
-.auth p,.auth h1{margin:0}
-.auth-panel{flex:1 1 auto;min-width:0;padding:24px;display:flex;flex-direction:column;gap:20px;background:${NAVY};color:#fff}
-.auth-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.02em}
-.auth-mascot{position:relative;flex:1 1 auto;min-height:190px}
-.auth-mascot>div{position:absolute;inset:0}
-.auth-headline{max-width:12em;font-size:28px;line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
-.auth .auth-pitch{max-width:480px;margin-top:10px;color:#b7c0dc;text-wrap:pretty}
-.auth-main{min-width:0;padding:36px 24px 40px;display:flex;align-items:center;justify-content:center}
-.auth-main>*{width:100%;max-width:384px}
-.auth-stack{display:flex;flex-direction:column;gap:28px}
-.auth-intro,.auth-field{display:flex;flex-direction:column;gap:10px}
-.auth-field{gap:8px}
-.auth h1{font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em}
-.auth-intro p{color:#555e75;overflow-wrap:anywhere;text-wrap:pretty}
-.auth-intro strong{font-weight:500;color:${NAVY}}
-.auth-text{align-self:flex-start;display:flex;align-items:center;min-height:44px;margin:-8px 0 -12px;color:${NAVY};font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
-.auth-text:hover{color:#3b4a7a}
-.auth-field label{font-size:14px;font-weight:500}
-.auth-input{width:100%;height:52px;padding:0 16px;border:1px solid #8790a6;border-radius:10px;background:#fff;color:${NAVY};font:inherit}
-.auth-input::placeholder{color:#666f86;opacity:1}
-.auth-help{min-height:22px;font-size:14px;line-height:22px;color:#555e75}
-.auth-bad .auth-help{color:#b42318}
-.auth-bad .auth-input,.auth-bad .auth-cells span{border-color:#b42318}
-.auth-button{width:100%;height:52px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:${NAVY};color:#fff;font:inherit;font-weight:500;text-decoration:none;cursor:pointer}
-.auth-button:hover{background:#26345f}
-.auth-outline,.auth-quiet{background:#fff;color:${NAVY}}
-.auth-outline{border:1px solid #8790a6}
-.auth-quiet{height:48px;margin-top:8px;background:none;font-size:15px}
-.auth-outline:hover,.auth-quiet:hover{background:#eef0f5}
-.auth-input:focus-visible,.auth-button:focus-visible,.auth-text:focus-visible{outline:3px solid #7f9bff;outline-offset:2px}
-.auth-code{position:relative}
-.auth-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.auth-cells span{height:60px;display:flex;align-items:center;justify-content:center;border:1px solid #8790a6;border-radius:10px;background:#fff;font:500 24px "Geist Mono",Menlo,monospace}
-.auth-cells .auth-here{border-color:${NAVY};box-shadow:0 0 0 3px #7f9bff}
-.auth-code input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;opacity:0;font-size:16px;cursor:text}
-.auth-user{display:flex;align-items:center;gap:14px;padding:18px 0;border:solid #d9dde7;border-width:1px 0;font-weight:500}
-.auth-user span:first-child{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:${FUR};font-size:18px;font-weight:600}
-.auth-user span:last-child{min-width:0;overflow-wrap:anywhere}
-@media (max-width:899px){.auth-short .auth-mascot{min-height:150px}.auth-short .auth-pitch{display:none}}
-@media (min-width:900px){
-.auth{flex-direction:row}
-.auth-panel{flex:1 1 520px;padding:clamp(24px,4.4vw,56px);gap:clamp(20px,3.4vw,44px)}
-.auth-headline{font-size:clamp(26px,3.5vw,46px)}
-.auth-main{flex:1 1 380px;padding:36px 24px}
-}
-`;

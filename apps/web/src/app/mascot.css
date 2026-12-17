@@ -1,0 +1,19 @@
+/* Movement for the SVG in lib/mascot.ts */
+@keyframes m-breathe{50%{transform:translateY(-3px) scaleY(1.012)}}
+@keyframes m-blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.06)}}
+@keyframes m-wave{0%,60%,100%{transform:rotate(0)}12%,36%{transform:rotate(13deg)}24%,48%{transform:rotate(-9deg)}}
+@keyframes m-sway{50%{transform:rotate(7deg)}}
+@keyframes m-fly{0%{transform:translate(-64px,74px) scale(.4);opacity:0}26%,78%{transform:none;opacity:1}100%{transform:translate(64px,-34px);opacity:0}}
+@keyframes m-shake{15%,55%{transform:translateX(-12px) rotate(-2.5deg)}35%,75%{transform:translateX(12px) rotate(2.5deg)}}
+@keyframes m-jump{35%{transform:translateY(-28px) scaleY(1.05)}70%{transform:scaleY(.92)}}
+@keyframes m-pop{from{transform:translate(0,130px) scale(0)}}
+.m-body{transform-origin:240px 412px;animation:m-breathe 3.6s ease-in-out infinite}
+.m-body.m-oops{animation:m-shake .6s ease-in-out}
+.m-body.m-yay{animation:m-jump .7s ease-in-out 3}
+.m-eyes{transform-origin:240px 184px;animation:m-blink 4.6s infinite}
+.m-pupils{transition:transform .16s ease-out}
+.m-wave{transform-origin:304px 318px;animation:m-wave 3s ease-in-out infinite}
+.m-tail{transform-origin:196px 384px;animation:m-sway 3.2s ease-in-out infinite}
+.m-fly{animation:m-fly 3.6s ease-in-out infinite}
+.m-bit{animation:m-pop .7s cubic-bezier(.2,.8,.3,1) backwards}
+@media (prefers-reduced-motion:reduce){[class^="m-"]{animation:none!important;transition:none!important}}
