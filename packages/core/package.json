@@ -12,7 +12,9 @@
     ]
   },
   "dependencies": {
-    "sst": "*"
+    "@openauthjs/openauth": "^0.4.3",
+    "sst": "*",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "vitest": "^2"

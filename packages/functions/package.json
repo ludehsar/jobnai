@@ -4,9 +4,12 @@
   "type": "module",
   "dependencies": {
     "@jobnai/core": "*",
+    "@openauthjs/openauth": "^0.4.3",
+    "hono": "^4.13.27",
     "sst": "*"
   },
   "devDependencies": {
-    "@types/aws-lambda": "^8"
+    "@types/aws-lambda": "^8",
+    "@types/node": "^22.20.8"
   }
 }

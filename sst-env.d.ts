@@ -12,6 +12,10 @@ declare module "sst" {
       "type": "sst.aws.Function"
       "url": string
     }
+    "MyAuth": {
+      "type": "sst.aws.Auth"
+      "url": string
+    }
     "MyBucket": {
       "arn": string
       "name": string
