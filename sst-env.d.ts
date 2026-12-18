@@ -6,6 +6,14 @@
 
 declare module "sst" {
   export interface Resource {
+    "Api": {
+      "type": "sst.aws.ApiGatewayV2"
+      "url": string
+    }
+    "Database": {
+      "name": string
+      "type": "sst.aws.Dynamo"
+    }
     "EmailSender": {
       "type": "sst.sst.Secret"
       "value": string

@@ -12,7 +12,7 @@ import { calm, Mascot } from "@/components/mascot";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { useSavedJobs } from "@/lib/saved-jobs";
+import { useSavedJobs } from "./saved-jobs";
 import { JobCard } from "./job-card";
 import { JobFilters } from "./job-filters";
 

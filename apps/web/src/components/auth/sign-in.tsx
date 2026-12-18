@@ -2,14 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm, useFormState } from "react-hook-form";
+import { Controller, FormProvider, useForm, useFormState } from "react-hook-form";
 import { codeForm, emailForm } from "@jobnai/core/auth";
-import { changeEmail, requestCode, verifyCode } from "@/app/actions";
-import { AuthHeading, AuthScreen } from "@/components/auth-screen";
+import { changeEmail, requestCode, verifyCode } from "./actions";
+import { AuthHeading, AuthScreen } from "./auth-screen";
+import { InputElement } from "@/components/forms/elements";
 import { SubmitButton } from "@/components/submit-button";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 
@@ -52,33 +52,16 @@ function EmailStep({ draft, onSent }: { draft: string; onSent: (email: string) =
       <AuthHeading title="Sign in to jobnai">
         We’ll email you a six-digit code. If you’re new, the same step creates your account.
       </AuthHeading>
-      <form onSubmit={submit} noValidate className="flex flex-col gap-7">
-        <Controller
-          control={form.control}
-          name="email"
-          render={({ field, fieldState }) => (
-            <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="email">Email address</FieldLabel>
-              <Input
-                {...field}
-                id="email"
-                type="email"
-                autoComplete="email"
-                autoFocus
-                placeholder="name@example.com"
-                readOnly={isSubmitting}
-                aria-invalid={fieldState.invalid}
-                aria-describedby="email-error"
-                className="h-13 bg-white px-4 md:text-base"
-              />
-              <FieldError id="email-error" errors={[fieldState.error]} />
-            </Field>
-          )}
-        />
-        <SubmitButton pending={isSubmitting} pendingText="Sending your code…">
-          Email me a code
-        </SubmitButton>
-      </form>
+      <FormProvider {...form}>
+        <form onSubmit={submit} noValidate className="flex flex-col gap-7">
+          {/* readOnly, not disabled, so the cursor stays put while sending */}
+          <InputElement name="email" label="Email address" type="email" autoComplete="email" autoFocus
+            placeholder="name@example.com" readOnly={isSubmitting} controlClassName="h-13 px-4 md:text-base" />
+          <SubmitButton pending={isSubmitting} pendingText="Sending your code…">
+            Email me a code
+          </SubmitButton>
+        </form>
+      </FormProvider>
     </AuthScreen>
   );
 }

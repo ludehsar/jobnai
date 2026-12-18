@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AuthHeading, AuthScreen } from "@/components/auth-screen";
+import { AuthHeading, AuthScreen } from "@/components/auth/auth-screen";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { Mood } from "@/lib/mascot";
-import { Logo, Mascot } from "./mascot";
+import { Logo, Mascot } from "@/components/mascot";
 
 /** The mascot panel beside (or, on phones, above) an auth form. */
 export function AuthScreen({

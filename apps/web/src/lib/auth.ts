@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { Resource } from "sst";
 import { createClient } from "@openauthjs/openauth/client";
@@ -15,14 +16,17 @@ export const cookieOptions = {
   path: "/",
 } as const;
 
-/** The logged-in user, or null. */
-export async function getUser() {
-  const token = (await cookies()).get("access_token")?.value;
+/** The access token, which the API needs as `Authorization: Bearer <token>`. */
+export const getToken = async () => (await cookies()).get("access_token")?.value;
+
+/** The logged-in user, or null. Checked once per request, however many components ask. */
+export const getUser = cache(async () => {
+  const token = await getToken();
   if (!token) return null;
 
   const verified = await client.verify(subjects, token);
   return verified.err ? null : verified.subject.properties;
-}
+});
 
 /** The emailed code this browser is waiting to enter, if any. */
 export async function getLogin() {
