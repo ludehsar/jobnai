@@ -1,48 +1,34 @@
 import { Suspense } from "react";
-import { AuthHeading, AuthScreen } from "@/components/auth-screen";
+import { cvSkills, filterForm, listJobs } from "@jobnai/core/jobs";
+import { JobBoard } from "@/components/jobs/job-board";
 import { SignIn } from "@/components/sign-in";
-import { SubmitButton } from "@/components/submit-button";
+import { SiteHeader } from "@/components/site-header";
 import { Spinner } from "@/components/ui/spinner";
 import { getLogin, getUser } from "@/lib/auth";
-import { logout } from "./actions";
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <Suspense
-      fallback={
-        <AuthScreen mood="hello">
-          <Spinner className="size-6 self-center text-muted-foreground" />
-        </AuthScreen>
-      }
-    >
-      <Session />
+    <Suspense fallback={<Spinner className="m-auto size-6 text-muted-foreground" />}>
+      <Session searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Session() {
+async function Session({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
   const user = await getUser();
   if (!user) return <SignIn sentTo={(await getLogin())?.email} />;
 
+  const [{ jobs, now }, query] = await Promise.all([loadJobs(), searchParams]);
   return (
-    <AuthScreen mood="yay">
-      <AuthHeading title="You’re signed in">
-        This browser will remember you for 30 days.
-      </AuthHeading>
-      <div className="flex items-center gap-3.5 border-y py-4.5 font-medium">
-        <span
-          aria-hidden
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-brand text-lg font-semibold"
-        >
-          {user.id[0].toUpperCase()}
-        </span>
-        <span className="min-w-0 wrap-anywhere">{user.id}</span>
-      </div>
-      <form action={logout} className="flex flex-col">
-        <SubmitButton variant="outline" pendingText="Signing out…" className="border-input bg-white">
-          Sign out
-        </SubmitButton>
-      </form>
-    </AuthScreen>
+    <div className="jobs-page">
+      <SiteHeader email={user.id} current="/" />
+      <JobBoard jobs={jobs} cv={cvSkills} now={now} start={filterForm.parse(query)} />
+    </div>
   );
+}
+
+/** The jobs, and the time they were loaded, so "2 hours ago" reads the same on the server and in the browser. */
+async function loadJobs() {
+  const now = Date.now();
+  return { jobs: await listJobs(now), now };
 }

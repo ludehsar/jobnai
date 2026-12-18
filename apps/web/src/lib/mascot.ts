@@ -15,7 +15,7 @@ const moods = {
   /** Welcome and sign-in */
   hello: { parts: ["leftDown", "rightWave", "eyes", "smile"], look: [6, 1] },
   /** Searching and job details */
-  find: { parts: ["leftDown", "eyes", "calm"], look: [5, 2] },
+  find: { parts: ["eyes", "calm"], look: [5, 2] },
   /** Refining a CV for a job */
   tailor: { parts: ["holding", "eyes", "calm"], look: [3, 10] },
   /** Autopilot is sending applications */
@@ -58,6 +58,8 @@ export function mascot(mood: Mood) {
   const part = (name: Part, markup: string) => (parts.includes(name) ? markup : "");
   const when = (name: Mood, markup: string) => (mood === name ? markup : "");
   const eye = (x: number) => `<circle cx="${x}" cy="184" r="33" fill="#fff"/>`;
+  const ear = (x: number, root: number) =>
+    `<g class="m-ear" style="transform-origin:${root}px 190px"><circle cx="${x}" cy="190" r="37" fill="${FUR}"/><circle cx="${x}" cy="190" r="20" fill="${CORAL}" fill-opacity=".6"/></g>`;
   const pupil = (x: number) =>
     `<circle cx="${x}" cy="184" r="19" fill="${NAVY}"/><circle cx="${x + 7}" cy="176" r="6.5" fill="#fff"/>`;
 
@@ -70,8 +72,9 @@ ${when("yay", confetti(60, 150, 24, "#fff", 0) + confetti(112, 66, -30, CORAL, 0
 <g fill="${SKIN}"><ellipse cx="202" cy="414" rx="33" ry="15"/><ellipse cx="278" cy="414" rx="33" ry="15"/></g>
 <path d="M240 262c52 0 76 46 76 92c0 38-28 60-76 60s-76-22-76-60c0-46 24-92 76-92Z" fill="${FUR}"/><circle cx="240" cy="358" r="47" fill="${SKIN}"/>
 ${part("leftDown", armDown)}${part("leftUp", armUp)}${part("rightDown", flip(armDown))}${part("rightUp", flip(armUp))}${part("rightWave", `<g class="m-wave">${flip(armUp)}</g>`)}
-<g fill="${FUR}"><circle cx="126" cy="190" r="37"/><circle cx="354" cy="190" r="37"/></g><g fill="${CORAL}" fill-opacity=".6"><circle cx="126" cy="190" r="20"/><circle cx="354" cy="190" r="20"/></g>
-${line("M240 92Q236 64 214 58M240 92Q244 58 268 52", FUR, 16)}
+${when("find", line("M182 320Q140 338 146 376", FUR, 34))}
+<g class="m-head">${ear(126, 150)}${ear(354, 330)}
+<g class="m-tuft">${line("M240 92Q236 64 214 58M240 92Q244 58 268 52", FUR, 16)}</g>
 <path d="M240 82c72 0 114 46 114 106s-46 104-114 104s-114-44-114-104s42-106 114-106Z" fill="${FUR}"/>
 <path d="M240 144c20-22 84-16 84 38c0 16-6 24-6 36c0 34-34 58-78 58s-78-24-78-58c0-12-6-20-6-36c0-54 64-60 84-38Z" fill="${SKIN}"/>
 <g fill="${CORAL}" fill-opacity=".5"><ellipse cx="180" cy="232" rx="14" ry="9"/><ellipse cx="300" cy="232" rx="14" ry="9"/></g>
@@ -81,12 +84,13 @@ ${when("relax", `<path d="M160 162h160q2 46-34 46q-30 0-38-32h-16q-8 32-38 32q-3
 <path d="M228 214h24q4 0 2 4q-5 9-14 9t-14-9q-2-4 2-4Z" fill="${NAVY}"/>
 ${part("smile", `<path d="M206 238h68q-3 32-34 32t-34-32Z" fill="${NAVY}" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/><path d="M220 262q20-16 40 0q-18 14-40 0Z" fill="${CORAL}"/>`)}
 ${part("calm", line("M216 242q24 22 48 0", NAVY, 8))}
+</g>
 ${when("oops", line("M218 254q22-18 44 0", NAVY, 8) + line("M188 322Q84 292 176 204", FUR, 34) + paw(198, 186, 12) + line("M292 322Q396 306 318 246", FUR, 34) + paw(290, 226, -14))}
 ${when("mail", at(240, 352, 0, 1, `<rect x="-46" y="-32" width="92" height="64" rx="9" fill="#fff" stroke="${NAVY}" stroke-width="4"/>${line("M-42-26L0 7L42-26", NAVY, 4)}`))}
 ${when("tailor", at(240, 348, 0, 1, `<rect x="-38" y="-48" width="76" height="96" rx="9" fill="#fff" stroke="${NAVY}" stroke-width="4"/><circle cx="-18" cy="-27" r="9" fill="${CORAL}"/>${line("M0-31h22M0-20h14", NAVY, 5)}${line("M-24-2h48M-24 12h48M-24 26h30", "#aeb7cf", 5)}`))}
 ${part("holding", armHolding + flip(armHolding))}
 ${when("tailor", at(312, 336, -52, 1, `<path d="M-34 0l20-10h62v20h-62Z" fill="#ffd84d" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/><path d="M-34 0l20-10v20Z" fill="${NAVY}"/>`))}
-${when("find", `<circle cx="278" cy="184" r="48" fill="#fff" stroke="${CORAL}" stroke-width="12"/><circle cx="278" cy="184" r="28" fill="${NAVY}"/><circle cx="289" cy="172" r="9" fill="#fff"/>${line("M313 222L346 262", CORAL, 18)}${line("M298 324Q372 326 352 280", FUR, 34)}${hand(346, 264)}`)}
+${when("find", `<g class="m-head"><g class="m-glass"><circle cx="278" cy="184" r="48" fill="#fff" stroke="${CORAL}" stroke-width="12"/><g class="m-pupils" style="transform:translate(${look[0]}px,${look[1]}px)"><circle cx="274" cy="183" r="27" fill="${NAVY}"/><circle cx="284" cy="172" r="9" fill="#fff"/></g>${line("M313 222L346 262", CORAL, 18)}${line("M298 324Q372 326 352 280", FUR, 34)}${hand(346, 264)}</g></g>`)}
 </g></svg>`;
 }
 

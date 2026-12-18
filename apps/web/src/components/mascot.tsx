@@ -3,23 +3,35 @@
 import { useEffect, useRef } from "react";
 import { logo, mascot, type Mood } from "@/lib/mascot";
 
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Fills its parent. Its eyes follow the cursor, and it hops when `hops` changes. */
+/** Fills its parent. Its eyes follow the cursor and the field in use, and it hops when `hops` changes. */
 export function Mascot({ mood, hops = 0 }: { mood: Mood; hops?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const follow = (event: MouseEvent) => {
-      const pupils = ref.current?.querySelector<SVGElement>(".m-pupils");
-      if (!pupils || calm()) return;
+    const look = (x: number, y: number) => {
+      const mascot = ref.current;
+      if (!mascot || calm()) return;
+      const box = mascot.getBoundingClientRect();
       const aim = (value: number, max: number) => Math.max(-max, Math.min(max, value));
-      const x = aim((event.clientX / innerWidth - 0.28) * 26, 10);
-      const y = aim((event.clientY / innerHeight - 0.4) * 26, 9);
-      pupils.style.transform = `translate(${x}px, ${y}px)`;
+      const right = aim((x - box.left - box.width / 2) / 45, 10);
+      const down = aim((y - box.top - box.height * 0.4) / 32, 9);
+      for (const pupils of mascot.querySelectorAll<SVGElement>(".m-pupils"))
+        pupils.style.transform = `translate(${right}px, ${down}px)`;
     };
-    addEventListener("mousemove", follow);
-    return () => removeEventListener("mousemove", follow);
+    const atCursor = (event: MouseEvent) => look(event.clientX, event.clientY);
+    const atField = ({ target }: FocusEvent) => {
+      if (!(target instanceof HTMLInputElement)) return;
+      const box = target.getBoundingClientRect();
+      look(box.left + box.width / 4, box.top + box.height / 2);
+    };
+    addEventListener("mousemove", atCursor);
+    addEventListener("focusin", atField);
+    return () => {
+      removeEventListener("mousemove", atCursor);
+      removeEventListener("focusin", atField);
+    };
   }, []);
 
   useEffect(() => {
