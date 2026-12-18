@@ -16,4 +16,12 @@
 .m-tail{transform-origin:196px 384px;animation:m-sway 3.2s ease-in-out infinite}
 .m-fly{animation:m-fly 3.6s ease-in-out infinite}
 .m-bit{animation:m-pop .7s cubic-bezier(.2,.8,.3,1) backwards}
+/* Searching: looks around, scans with the magnifying glass */
+@keyframes m-tilt{0%,16%,100%{transform:none}28%,46%{transform:rotate(-4deg)}60%,80%{transform:rotate(3deg)}}
+@keyframes m-scan{0%,12%,100%{transform:none}30%,44%{transform:translate(-7px,5px) rotate(-3deg)}62%,78%{transform:translate(5px,-5px) rotate(3deg)}}
+@keyframes m-ear{0%,86%,100%{transform:none}89%,95%{transform:scale(1.12) rotate(-8deg)}92%{transform:scale(.96) rotate(6deg)}}
+.m-find .m-head{transform-origin:240px 290px;animation:m-tilt 9s ease-in-out infinite}
+.m-find .m-glass{transform-origin:298px 324px;animation:m-scan 9s ease-in-out infinite}
+.m-find .m-ear{animation:m-ear 7s ease-in-out infinite}
+.m-find .m-tuft{transform-origin:240px 92px;animation:m-sway 2.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){[class^="m-"]{animation:none!important;transition:none!important}}

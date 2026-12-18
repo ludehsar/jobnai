@@ -1,0 +1,58 @@
+/* The jobs page: list and grid layouts, and its movement */
+@layer components {
+  @keyframes rise { from { opacity: 0; transform: translateY(28px) } }
+  @keyframes climb { from { transform: translateY(70%) } }
+  @keyframes bob { 50% { transform: translateY(-9px) rotate(5deg) } }
+  .rise { animation: rise .8s cubic-bezier(.2,.8,.2,1) backwards }
+  .climb { animation: climb .9s cubic-bezier(.2,.9,.25,1) backwards }
+  .bob { animation: bob 6s ease-in-out infinite }
+
+  /* The whole job is clickable: its title link covers it, and the buttons sit above */
+  .job { position: relative; isolation: isolate; animation: rise .6s cubic-bezier(.2,.8,.2,1) backwards }
+  .job-title::after { content: ""; position: absolute; inset: 0 }
+  .job:hover .job-title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px }
+  .job-over { position: relative; z-index: 1 }
+  .job-tile { position: relative; overflow: hidden; transition: transform .35s cubic-bezier(.2,.8,.2,1) }
+  .job-mark { display: block; width: 100%; height: 100%; transition: transform .35s cubic-bezier(.2,.8,.2,1) }
+  .job-ghost { position: absolute; right: -24px; bottom: -70px; width: 240px; height: 240px; opacity: .16 }
+  .job-arrow { transition: transform .25s }
+  .job:hover .job-arrow, .go:hover .job-arrow { transform: translateX(4px) }
+  .job-head { grid-area: head }
+  .job-body { grid-area: body }
+  .job-side { grid-area: side; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 12px }
+  .job-when { display: flex; align-items: center; gap: 4px; margin-top: -8px }
+
+  [data-view=list] .job { display: grid; grid-template-columns: 64px minmax(0,1fr) 172px; grid-template-areas: "tile head side" ". body side"; gap: 12px 22px; padding: 28px 0; border-top: 1px solid var(--border) }
+  [data-view=list] .job-tile { grid-area: tile; width: 64px; height: 64px; border-radius: 14px }
+  [data-view=list] .job:hover .job-tile { transform: rotate(-5deg) scale(1.06) }
+  [data-view=list] .job-ghost { display: none }
+  [data-view=list] .job::before { content: ""; position: absolute; inset: 0 -20px; z-index: -1; border-radius: 16px; background: #f1f3f8; opacity: 0; transition: opacity .2s }
+  [data-view=list] .job:hover::before { opacity: 1 }
+
+  [data-view=grid] { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px,100%),1fr)); gap: 24px }
+  [data-view=grid] .job { display: flex; flex-direction: column; gap: 14px; padding-bottom: 18px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--border); overflow: hidden; transition: box-shadow .25s }
+  [data-view=grid] .job:hover { box-shadow: 0 0 0 1px var(--border), 0 22px 40px -24px rgb(17 26 51 / .45) }
+  [data-view=grid] .job-tile { height: 136px; margin-bottom: 4px }
+  [data-view=grid] .job-tile > .job-mark:first-child { position: absolute; left: 14px; bottom: 10px; width: 84px; height: 84px }
+  [data-view=grid] .job:hover .job-ghost { transform: scale(1.08) rotate(-4deg) }
+  [data-view=grid] :is(.job-head, .job-body, .job-side) { padding: 0 20px }
+  [data-view=grid] .job-side { margin-top: auto; flex-direction: row-reverse; align-items: center }
+  [data-view=grid] .job-when { margin: 0 }
+
+  @media (width < 40rem) {
+    [data-view=list] .job { grid-template-columns: 56px minmax(0,1fr); gap: 12px 14px; grid-template-areas: "tile head" "body body" "side side" }
+    [data-view=list] .job-tile { width: 56px; height: 56px }
+    [data-view=list] .job::before { display: none }
+    .job-side { flex-direction: row-reverse; align-items: center }
+    .job-when { margin: 0 }
+    .job .job-arrow { display: none }
+  }
+
+  /* Switching between list and grid slides each job to its new place */
+  :root { view-transition-name: none }
+  ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: cubic-bezier(.2,.8,.2,1) }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jobs-page *, .jobs-page *::before { animation: none !important; transition: none !important }
+  }
+}
